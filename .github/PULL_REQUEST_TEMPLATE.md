@@ -43,8 +43,7 @@
 
 ## A2-P 额外检查
 
-若本 PR 不是 A2-P，请将本节标记为不适用。A2-P 在题面状态改为“已发布”前不接收学生
-PR。
+若本 PR 不是 A2-P，请将本节标记为不适用。A2-P 已正式发布，按题面要求提交。
 
 - [ ] 已提交 Markdown `README.md`、`submission/profiling/**/*.py`、规定的轻量
       `results/` 和至少三张被报告引用的裁剪、压缩图片。
@@ -57,8 +56,7 @@ PR。
 
 ## A2-K 额外检查
 
-若本 PR 不是 A2-K，请将本节标记为不适用。A2-K 在题面状态改为“已发布”前不接收学生
-PR。
+若本 PR 不是 A2-K，请将本节标记为不适用。A2-K 已正式发布，按题面要求提交。
 
 - [ ] 已提交 Markdown `README.md`、A2-K Python allowlist、全部规定的轻量 `results/`
       和至少两张被报告引用的压缩图片。
@@ -71,6 +69,17 @@ PR。
 - [ ] 仓库外源码与资料引用使用固定 commit 的 GitHub HTTPS 绝对 URL，未使用本机或跨仓库相对链接。
 - [ ] 未提交 compile cache、PTX/CUBIN、binary、完整日志/采样、权重、数据、压缩包、上游代码或依赖环境。
 - [ ] `results/` 与 `assets/` 合计不超过 2 MiB，关键数字可回到轻量结果与命令。
+
+## A3 额外检查
+
+若本 PR 不是 A3，请将本节标记为不适用。A3 已正式发布，按题面要求提交。
+
+- [ ] 已提交公开、脱敏的 Markdown `README.md`，且它与截止时间前的课程 API 最终提交一致。
+- [ ] 若附带 `requirements.txt` 或 `pyproject.toml`，文件不超过 256 KiB；未提交 lock file、
+      wheel、虚拟环境或完整依赖环境。没有附带依赖声明时，本项标记为不适用。
+- [ ] 已运行 `scripts/validate_repo.py`，并删除所有占位符。
+- [ ] 未提交 API 地址或凭据、内部路径、训练数据、权重、manifest、snapshot、backend、
+      provider 信息、其他同学的记录或完整服务日志。
 
 ## 给助教的说明
 

@@ -17,6 +17,8 @@ A2P_MAX_REPORT_BYTES = 1 * 1024 * 1024
 A2P_MAX_ATTACHMENT_BYTES = 2 * 1024 * 1024
 A2K_MAX_REPORT_BYTES = 1 * 1024 * 1024
 A2K_MAX_ATTACHMENT_BYTES = 2 * 1024 * 1024
+A3_MAX_REPORT_BYTES = 1 * 1024 * 1024
+A3_MAX_DEPENDENCY_BYTES = 256 * 1024
 
 TEMPLATE_FILES = (
     "PROFILE.md",
@@ -90,6 +92,7 @@ A2K_REQUIRED_FILES = (
 A2K_ALLOWED_RESULT_SUFFIXES = {".csv", ".json", ".jsonl", ".md", ".txt"}
 A2K_ALLOWED_ASSET_SUFFIXES = {".jpeg", ".jpg", ".png", ".svg", ".webp"}
 A2K_ALLOWED_TOP_LEVEL = {"README.md", "assets", "results", "submission"}
+A3_DEPENDENCY_FILES = ("requirements.txt", "pyproject.toml")
 
 
 def read_text(path: Path) -> str:
@@ -123,6 +126,11 @@ def validate_template(errors: list[str]) -> None:
     if not a2k_template.is_file():
         errors.append(
             f"missing A2-K assignment template: {a2k_template.relative_to(ROOT)}"
+        )
+    a3_template = STUDENTS / "_assignment_templates" / "A3" / "README.md"
+    if not a3_template.is_file():
+        errors.append(
+            f"missing A3 assignment template: {a3_template.relative_to(ROOT)}"
         )
     vendored_a1 = ROOT / "starter" / "A1"
     if vendored_a1.exists():
@@ -440,6 +448,20 @@ def validate_a2k_submission(
         )
 
 
+def validate_a3_submission(assignment: Path, errors: list[str]) -> None:
+    readme = assignment / "README.md"
+    if readme.stat().st_size > A3_MAX_REPORT_BYTES:
+        errors.append(f"A3 README exceeds 1 MiB: {readme.relative_to(ROOT)}")
+
+    for name in A3_DEPENDENCY_FILES:
+        path = assignment / name
+        if path.is_file() and path.stat().st_size > A3_MAX_DEPENDENCY_BYTES:
+            errors.append(
+                f"A3 dependency declaration exceeds 256 KiB: "
+                f"{path.relative_to(ROOT)}"
+            )
+
+
 def validate_assignment(student: Path, assignment: Path, errors: list[str]) -> None:
     relative = assignment.relative_to(ROOT)
     readme = assignment / "README.md"
@@ -465,6 +487,8 @@ def validate_assignment(student: Path, assignment: Path, errors: list[str]) -> N
         validate_a2p_submission(assignment, report, errors)
     elif assignment.name == "A2-K":
         validate_a2k_submission(assignment, report, errors)
+    elif assignment.name == "A3":
+        validate_a3_submission(assignment, errors)
 
 
 def validate_student(student: Path, errors: list[str]) -> None:
